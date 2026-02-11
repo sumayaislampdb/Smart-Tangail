@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্মার্ট টাঙ্গাইল সদর পোর্টাল v10.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { darkBg: '#0f172a', darkCard: '#1e293b' },
+                    animation: { 
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                        'zoom-in': 'zoomIn 0.3s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        zoomIn: { '0%': { transform: 'scale(0.8)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Hind Siliguri', sans-serif; transition: background 0.3s; scroll-behavior: smooth; }
+        .drawer { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); transform: translateY(100%); z-index: 100; }
+        .drawer.active { transform: translateY(0); }
+        .btn-press:active { transform: scale(0.96); }
+        .scrolling-text { 
+            display: inline-block; white-space: nowrap; padding-left: 100%; 
+            animation: scroll-left 18s linear infinite; 
+        }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-darkBg text-gray-900 dark:text-gray-100 pb-20">
+
+    <nav class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md p-4 flex justify-between items-center border-b dark:border-gray-800 shadow-sm">
+        <span class="font-bold text-green-700 dark:text-green-400 text-lg flex items-center gap-2">
+            <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span> স্মার্ট টাঙ্গাইল সদর
+        </span>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleDrawer('aboutDrawer', true)" class="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 rounded-full btn-press border border-yellow-200 dark:border-yellow-900/50">
+                <span class="text-lg">💡</span>
+                <span class="text-[10px] font-bold uppercase tracking-tighter">আমাদের সম্পর্কে</span>
+            </button>
+            <button onclick="toggleTheme()" class="p-2 bg-gray-100 dark:bg-gray-800 rounded-full shadow-inner btn-press">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mt-16 bg-gradient-to-br from-green-700 to-green-900 dark:from-green-900 dark:to-black text-white pt-14 pb-28 px-6 rounded-b-[60px] shadow-2xl relative overflow-hidden text-center">
+        <div class="relative z-10 animate-fade-in">
+            <h1 class="text-4xl font-extrabold tracking-tight">টাঙ্গাইল-০৫</h1>
+            <p class="text-green-100 opacity-80 mt-2 font-light italic text-sm">ডিজিটাল নাগরিক সেবা ও তথ্য কোষ</p>
+        </div>
+    </div>
+
+    <div class="px-6 -mt-16 space-y-6 relative z-10">
+        <button onclick="toggleDrawer('unionDrawer', true)" class="w-full bg-white dark:bg-darkCard p-6 rounded-[2.5rem] shadow-2xl flex items-center justify-between border dark:border-gray-800 btn-press">
+            <div class="flex items-center gap-4 text-left">
+                <div class="bg-green-100 dark:bg-green-900/40 p-4 rounded-2xl text-3xl">🏛️</div>
+                <div><h2 class="text-xl font-bold text-green-800 dark:text-green-400">ইউনিয়ন পোর্টাল</h2><p class="text-gray-400 text-[10px] uppercase">১৩টি ইউনিয়ন ও পৌরসভা</p></div>
+            </div><span class="text-green-300">➜</span>
+        </button>
+
+        <button onclick="toggleDrawer('voterDrawer', true)" class="w-full bg-white dark:bg-darkCard p-6 rounded-[2.5rem] shadow-2xl flex items-center justify-between border dark:border-gray-800 btn-press">
+            <div class="flex items-center gap-4 text-left">
+                <div class="bg-indigo-100 dark:bg-indigo-900/40 p-4 rounded-2xl text-3xl">🗳️</div>
+                <div><h2 class="text-xl font-bold text-indigo-800 dark:text-indigo-400">ভোটার পোর্টাল</h2><p class="text-gray-400 text-[10px] uppercase">কেন্দ্র ও তথ্য অনুসন্ধান</p></div>
+            </div><span class="text-indigo-300">➜</span>
+        </button>
+
+        <button onclick="toggleDrawer('infoDrawer', true)" class="w-full bg-white dark:bg-darkCard p-6 rounded-[2.5rem] shadow-2xl flex items-center justify-between border dark:border-gray-800 btn-press">
+            <div class="flex items-center gap-4 text-left">
+                <div class="bg-amber-100 dark:bg-amber-900/40 p-4 rounded-2xl text-3xl">✨</div>
+                <div><h2 class="text-xl font-bold text-amber-800 dark:text-amber-400">টাঙ্গাইল এক নজরে</h2><p class="text-gray-400 text-[10px] uppercase">ঐতিহ্য ও দর্শনীয় স্থান</p></div>
+            </div><span class="text-amber-300">➜</span>
+        </button>
+
+        <div class="grid grid-cols-3 gap-4">
+            <a href="tel:999" class="bg-white dark:bg-darkCard p-5 rounded-[2rem] text-center shadow-lg border dark:border-gray-800 active:bg-red-50"><div class="text-2xl mb-1">🚑</div><span class="text-xs font-bold text-red-600">৯৯৯</span></a>
+            <a href="tel:333" class="bg-white dark:bg-darkCard p-5 rounded-[2rem] text-center shadow-lg border dark:border-gray-800 active:bg-blue-50"><div class="text-2xl mb-1">📞</div><span class="text-xs font-bold text-blue-600">৩৩৩</span></a>
+            <a href="tel:109" class="bg-white dark:bg-darkCard p-5 rounded-[2rem] text-center shadow-lg border dark:border-gray-800 active:bg-pink-50"><div class="text-2xl mb-1">🆘</div><span class="text-xs font-bold text-pink-600">১০৯</span></a>
+        </div>
+    </div>
+
+    <div id="infoDrawer" class="fixed inset-0 drawer flex flex-col">
+        <div class="flex-1 bg-black/70 backdrop-blur-sm" onclick="toggleDrawer('infoDrawer', false)"></div>
+        <div class="bg-white dark:bg-darkCard rounded-t-[40px] p-8 h-[88vh] flex flex-col shadow-2xl overflow-y-auto">
+            <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 mx-auto mb-6"></div>
+            <h2 class="text-2xl font-bold text-amber-600 mb-6 text-center italic underline underline-offset-8">ঐতিহ্যে টাঙ্গাইল</h2>
+            
+            <div class="space-y-6">
+                <div class="rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white dark:border-gray-700">
+                    <img src="https://images.unsplash.com/photo-1590425713437-0131f4df347f?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover">
+                </div>
+                
+                <div class="bg-amber-50 dark:bg-amber-900/10 p-5 rounded-[2rem] border border-amber-100">
+                    <h3 class="font-bold text-amber-800 dark:text-amber-400 text-lg mb-2">🧵 বিশ্বখ্যাত টাঙ্গাইল শাড়ি</h3>
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">টাঙ্গাইলের তাঁত শিল্প বাংলাদেশের অন্যতম প্রাচীন ঐতিহ্য। দক্ষ কারিগরদের হাতের জাদু আর বাহারি নকশার এই শাড়ি বিশ্বজুড়ে সমাদৃত।</p>
+                </div>
+
+                <div class="bg-orange-50 dark:bg-orange-900/10 p-5 rounded-[2rem] border border-orange-100">
+                    <h3 class="font-bold text-orange-800 dark:text-orange-400 text-lg mb-2">🍬 পোড়াবাড়ীর চমচম</h3>
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">"মিষ্টির রাজা" হিসেবে পরিচিত পোড়াবাড়ীর চমচমের স্বাদ অতুলনীয়। ধলেশ্বরী নদীর পানি আর কারিগরদের নিপুণতায় তৈরি এই মিষ্টি টাঙ্গাইলের পরিচয় বহন করে।</p>
+                </div>
+
+                <div class="bg-blue-50 dark:bg-blue-900/10 p-5 rounded-[2rem] border border-blue-100 pb-8">
+                    <h3 class="font-bold text-blue-800 dark:text-blue-400 text-lg mb-2">🏰 ঐতিহাসিক স্থানসমূহ</h3>
+                    <ul class="text-sm space-y-2 text-gray-600 dark:text-gray-400">
+                        <li>📍 মহেড়া জমিদার বাড়ি</li>
+                        <li>📍 ২০১ গম্বুজ মসজিদ</li>
+                        <li>📍 পাকুটিয়া জমিদার বাড়ি</li>
+                        <li>📍 করটিয়া সা’দত কলেজ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutDrawer" class="fixed inset-0 drawer flex flex-col">
+        <div class="flex-1 bg-black/70 backdrop-blur-sm" onclick="toggleDrawer('aboutDrawer', false)"></div>
+        <div class="bg-white dark:bg-darkCard rounded-t-[40px] p-8 h-[88vh] flex flex-col shadow-2xl overflow-y-auto">
+            <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 mx-auto mb-6"></div>
+            <h2 class="text-2xl font-bold text-yellow-600 mb-8 text-center italic">পেছনের কারিগর</h2>
+            <div class="space-y-6">
+                <div class="bg-gradient-to-b from-yellow-50 to-white dark:from-gray-800 dark:to-darkCard p-6 rounded-[3rem] shadow-xl border-2 border-yellow-200 text-center animate-slide-up">
+                    <div class="relative w-24 h-24 mx-auto mb-4 cursor-pointer" onclick="openModal('mehedi')">
+                        <img src="https://scontent.fdac138-2.fna.fbcdn.net/v/t39.30808-1/623354679_4183677415215938_7808387913093326544_n.jpg?stp=c270.303.357.357a_dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeHJT96y8jjhl8Z_TFkfmqiuT13Id0jX6ghPXch3SNfqCP6XzqE2zXqQVbMhJbAQpM9CmqU3nnv8lEk1bbeYc5r1&_nc_ohc=VAeGxsgkcTUQ7kNvwGQMZgX&_nc_oc=AdnC2uVYEyQTjdA1h3TSr7biXOcZZTqpwLK-sOJsfrRkDoUmGSm_13ppyfrbPJJNRBI&_nc_zt=24&_nc_ht=scontent.fdac138-2.fna&_nc_gid=tOwzQJcXV6ooDdbPQAnPzw&oh=00_AfuDhuBS5cl6f0hhyS-rIJDPs2N9AWhPygQFATdTLFSi1w&oe=69928F4E" class="w-full h-full rounded-full border-4 border-white shadow-lg object-cover ring-2 ring-yellow-400">
+                    </div>
+                    <h4 class="font-bold text-xl text-gray-800 dark:text-gray-100">মেহেদী হাসান অন্তর</h4>
+                    <p class="text-[10px] text-yellow-600 font-bold uppercase mt-1 tracking-widest">উদ্যোক্তা ও পরিকল্পনাকারী</p>
+                </div>
+                <div class="bg-gradient-to-b from-green-50 to-white dark:from-gray-800 dark:to-darkCard p-6 rounded-[3rem] shadow-xl border-2 border-green-200 text-center animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="relative w-24 h-24 mx-auto mb-4 cursor-pointer" onclick="openModal('ai')">
+                        <div class="w-full h-full rounded-full bg-green-100 flex items-center justify-center text-4xl border-4 border-white shadow-lg ring-2 ring-green-400">🤖</div>
+                    </div>
+                    <h4 class="font-bold text-xl text-gray-800 dark:text-gray-100">গুগল জেমিনাই এআই</h4>
+                    <p class="text-[10px] text-green-600 font-bold uppercase mt-1 tracking-widest">টেকনিক্যাল পার্টনার</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="voterDrawer" class="fixed inset-0 drawer flex flex-col">
+        <div class="flex-1 bg-black/70 backdrop-blur-sm" onclick="toggleDrawer('voterDrawer', false)"></div>
+        <div class="bg-white dark:bg-darkCard rounded-t-[40px] p-6 h-[88vh] flex flex-col shadow-2xl">
+            <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 mx-auto mb-6"></div>
+            <div class="flex justify-between items-center mb-6"><h2 class="text-2xl font-bold text-indigo-700 dark:text-indigo-400">ভোটার সেবা</h2><button onclick="toggleDrawer('voterDrawer', false)" class="text-gray-400">✕</button></div>
+            <div class="space-y-4 flex-1 overflow-y-auto">
+                <button onclick="toggleSearchSection()" class="w-full bg-indigo-600 text-white p-5 rounded-3xl font-bold flex justify-between items-center shadow-xl btn-press"><span>🔍 ভোট কেন্দ্র অনুসন্ধান</span><span>↓</span></button>
+                <div id="searchSection" class="bg-indigo-50 dark:bg-indigo-900/20 p-5 rounded-[2.5rem] border border-indigo-200 animate-slide-up hidden"><input type="text" id="centerSearch" onkeyup="searchCenters()" placeholder="ইউনিয়ন বা কেন্দ্রের নাম..." class="w-full p-4 rounded-2xl dark:bg-gray-800 outline-none ring-1 ring-indigo-200 shadow-inner"><div id="centerResults" class="mt-4 max-h-52 overflow-y-auto space-y-3"></div></div>
+                <div class="grid grid-cols-2 gap-4"><button onclick="window.open('https://services.nidw.gov.bd/')" class="bg-gray-50 dark:bg-gray-800 p-5 rounded-3xl font-bold text-left btn-press border dark:border-gray-700">🪪 ভোটার তথ্য</button><button onclick="window.open('https://services.nidw.gov.bd/')" class="bg-gray-50 dark:bg-gray-800 p-5 rounded-3xl font-bold text-left btn-press border dark:border-gray-700">📝 নতুন আবেদন</button></div>
+            </div>
+            <div class="mt-6 bg-indigo-700 py-4 rounded-full overflow-hidden border border-indigo-400 shadow-xl">
+                <div class="scrolling-text text-white font-bold text-lg md:text-xl uppercase tracking-wider">আমার ভোট আমি দেব, যাকে খুশি তাকে দিব! 🇧🇩 সবার সক্রিয় অংশগ্রহণেই স্মার্ট বাংলাদেশ।</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="unionDrawer" class="fixed inset-0 drawer flex flex-col">
+        <div class="flex-1 bg-black/70 backdrop-blur-sm" onclick="toggleDrawer('unionDrawer', false)"></div>
+        <div class="bg-white dark:bg-darkCard rounded-t-[40px] p-6 h-[85vh] overflow-y-auto shadow-2xl">
+            <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 mx-auto mb-6"></div>
+            <h2 class="text-2xl font-bold text-green-700 dark:text-green-400 mb-6 text-center underline underline-offset-4">ইউনিয়ন ও পৌরসভা</h2>
+            <div id="union-grid" class="grid grid-cols-2 gap-4"></div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-6 animate-fade-in">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="relative bg-white dark:bg-darkCard p-6 rounded-[3rem] shadow-2xl max-w-sm w-full animate-zoom-in text-center">
+            <button onclick="closeModal()" class="absolute -top-4 -right-4 bg-red-500 text-white w-10 h-10 rounded-full font-bold shadow-lg">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            document.getElementById('theme-icon').innerText = html.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        function toggleDrawer(id, show) {
+            const d = document.getElementById(id);
+            show ? d.classList.add('active') : d.classList.remove('active');
+            document.body.style.overflow = show ? 'hidden' : 'auto';
+        }
+        function toggleSearchSection() {
+            const section = document.getElementById('searchSection');
+            section.classList.toggle('hidden');
+        }
+        function openModal(type) {
+            const content = document.getElementById('modalContent');
+            if(type === 'mehedi') {
+                content.innerHTML = `<img src="https://scontent.fdac138-2.fna.fbcdn.net/v/t39.30808-1/623354679_4183677415215938_7808387913093326544_n.jpg?stp=c270.303.357.357a_dst-jpg_s200x200_tt6&_nc_cat=102&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeHJT96y8jjhl8Z_TFkfmqiuT13Id0jX6ghPXch3SNfqCP6XzqE2zXqQVbMhJbAQpM9CmqU3nnv8lEk1bbeYc5r1&_nc_ohc=VAeGxsgkcTUQ7kNvwGQMZgX&_nc_oc=AdnC2uVYEyQTjdA1h3TSr7biXOcZZTqpwLK-sOJsfrRkDoUmGSm_13ppyfrbPJJNRBI&_nc_zt=24&_nc_ht=scontent.fdac138-2.fna&_nc_gid=tOwzQJcXV6ooDdbPQAnPzw&oh=00_AfuDhuBS5cl6f0hhyS-rIJDPs2N9AWhPygQFATdTLFSi1w&oe=69928F4E" class="w-full rounded-[2.5rem] border-4 border-yellow-400 mb-4 shadow-xl"><h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">মেহেদী হাসান অন্তর</h3><p class="text-yellow-600 font-bold text-sm uppercase mt-2">ভিশনারি ও উদ্যোক্তা</p>`;
+            } else {
+                content.innerHTML = `<div class="w-full aspect-square rounded-[2.5rem] bg-green-100 flex items-center justify-center text-7xl border-4 border-green-400 mb-4">🤖</div><h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Gemini AI</h3><p class="text-green-600 font-bold text-sm uppercase mt-2">টেকনিক্যাল পার্টনার</p>`;
+            }
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('infoModal').classList.add('hidden'); }
+
+        const unions = [{name:"টাঙ্গাইল পৌরসভা",url:"http://tangailpourashava.gov.bd"},{name:"বাঘিল ইউনিয়ন",url:"http://baghilup.tangail.gov.bd"},{name:"দাইন্যা ইউনিয়ন",url:"http://dainyaup.tangail.gov.bd"},{name:"গালা ইউনিয়ন",url:"http://galaup.tangail.gov.bd"},{name:"হুগড়া ইউনিয়ন",url:"http://hugraup.tangail.gov.bd"},{name:"মাহমুদনগর ইউনিয়ন",url:"http://mahmudnagarup.tangail.gov.bd"},{name:"কাকুয়া ইউনিয়ন",url:"http://kakuaup.tangail.gov.bd"},{name:"করটিয়া ইউনিয়ন",url:"http://karatiaup.tangail.gov.bd"},{name:"মগড়া ইউনিয়ন",url:"http://mograup.tangail.gov.bd"},{name:"কাতুলী ইউনিয়ন",url:"http://katuliup.tangail.gov.bd"},{name:"পোড়াবাড়ী ইউনিয়ন",url:"http://porabariup.tangail.gov.bd"},{name:"ছিলিমপুর ইউনিয়ন",url:"http://silimpurup.tangail.gov.bd"},{name:"ঘারিন্দা ইউনিয়ন",url:"http://gharindaup.tangail.gov.bd"}];
+        const grid = document.getElementById('union-grid');
+        unions.forEach(u => {
+            const b = document.createElement('button');
+            b.className = "bg-green-600 text-white p-5 rounded-3xl text-xs font-bold shadow-md btn-press";
+            b.innerText = u.name; b.onclick = () => window.open(u.url, '_blank'); grid.appendChild(b);
+        });
+
+        const voteCenters = [{ union: "করটিয়া", center: "সা’দত কলেজ একাডেমিক ভবন" }, { union: "পৌরসভা", center: "বিন্দু বাসিনী সরকারি উচ্চ বিদ্যালয়" }];
+        function searchCenters() {
+            const input = document.getElementById('centerSearch').value.toLowerCase();
+            const res = document.getElementById('centerResults');
+            res.innerHTML = '';
+            if(!input) return;
+            voteCenters.filter(c => c.union.includes(input) || c.center.includes(input)).forEach(c => {
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-gray-800 p-4 rounded-2xl border-l-4 border-indigo-500 shadow-md mb-2 animate-fade-in";
+                div.innerHTML = `<p class="text-[10px] font-bold text-indigo-500 uppercase">${c.union}</p><p class="text-sm font-bold">${c.center}</p>`;
+                res.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
